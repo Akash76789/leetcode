@@ -1,26 +1,25 @@
 class Solution {
     public int trap(int[] height) {
-        // in any index water can be trappped when in left and right higher height is present. if thier is no left max or right max height then height of that building at that index then water cannot be stored
         int n = height.length;
-        int left = 0;
-        int right = n-1;
         int leftmax = 0;
         int rightmax = 0;
-        int ans = 0;
+        int water = 0;
 
-        while(left<right){
-            leftmax = Math.max(leftmax,height[left]);
-         rightmax = Math.max(rightmax,height[right]);
+        int low = 0;
+        int high = n-1;
 
-            if(leftmax<=rightmax){
-                ans+=leftmax-height[left];
-                left++;
+        while(low<high){
+            leftmax = Math.max(leftmax,height[low]);
+            rightmax = Math.max(rightmax,height[high]);
+            if(leftmax <=rightmax){
+                water+= Math.min(leftmax,rightmax)-height[low];
+                low++;
             }
             else{
-                ans+= rightmax-height[right];
-                right--;
+                 water+= Math.min(leftmax,rightmax)-height[high];
+                high--;
             }
         }
-        return ans;
+        return water;
     }
 }
