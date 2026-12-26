@@ -1,27 +1,18 @@
 class Solution {
     public int maxArea(int[] height) {
         int n = height.length;
-        int i = 0;
-        int j = n - 1;
-
-        int maxArea = 0;
-
-        while (i < j) {
-
-            // Calculate area
-            int Area = (j - i) * Math.min(height[i], height[j]);
-
-            // Store maximum area
-            maxArea = Math.max(Area, maxArea);
-
-            // Move the smaller height pointer
-            if (height[i] < height[j]) {
-                i++;
-            } else {
-                j--;
+        int low = 0;
+        int high = n-1;
+        int maxwater = Integer.MIN_VALUE;
+        while(low<high){
+            maxwater = Math.max(maxwater,Math.min(height[low],height[high])* (high-low));
+            if(height[low]<=height[high]){
+                low++;
+            }
+            else{
+                high--;
             }
         }
-
-        return maxArea;
+        return maxwater;
     }
 }
