@@ -1,24 +1,42 @@
+
 class Solution {
     public int[] productExceptSelf(int[] nums) {
+
         int n = nums.length;
-        int [] ans = new int[n];
 
-    // leftprod or prefixprod = product of all element before the current index 
-    // rightprod or suffixprod = product of all element after the currrent index 
-    // ans[i] = prefixprod * suffixprod[i];
+        // Create answer array
+        int[] ans = new int[n];
 
-    int prefixprod = 1; 
+        // prefixprod = product of all elements before current index
+        int prefixprod = 1;
 
-    for(int i =0; i<n; i++){
-        ans[i] = prefixprod;
-        prefixprod = prefixprod * nums[i];
-    }
+        // STEP 1: Calculate prefix (left) products
+        for (int i = 0; i < n; i++) {
 
-    int suffixprod = 1;
-     for(int i =n-1; i>=0; i--){
-        ans[i] = ans[i]* suffixprod;
-        suffixprod = suffixprod * nums[i];
-     }
-     return ans;
+            // Store the product of all elements before index i
+            ans[i] = prefixprod;
+
+            // Include current element for the next index
+            prefixprod = prefixprod * nums[i];
+        }
+
+        // suffixprod = product of all elements after current index
+        int suffixprod = 1;
+
+        // STEP 2: Calculate suffix (right) products
+        for (int i = n - 1; i >= 0; i--) {
+
+            // Final formula:
+            // ans[i] = prefixprod * suffixprod
+            // Here, ans[i] already stores the prefix product
+            // So multiply it with suffixprod
+            ans[i] = ans[i] * suffixprod;
+
+            // Include current element for the next index
+            suffixprod = suffixprod * nums[i];
+        }
+
+        // Return the final answer
+        return ans;
     }
 }
