@@ -1,5 +1,9 @@
 class Solution {
     public int maxProduct(int[] nums) {
+        // both minending and maxending are best ending its depend on number if its positive bestending is maxending and for negative minending is bestending 
+        // maxending maxmimum product of all number till current index 
+        // minending maximum product of all number till current index 
+        
         int n = nums.length;
         int minending = nums[0];
         int maxending = nums[0];
