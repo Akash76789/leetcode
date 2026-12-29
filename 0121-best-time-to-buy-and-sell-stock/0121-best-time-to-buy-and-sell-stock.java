@@ -1,20 +1,19 @@
 class Solution {
     public int maxProfit(int[] prices) {
         int n = prices.length;
-        int low = 0; //  buying day 
-        int high = 0; // selling day 
-        int maxProfit = Integer.MIN_VALUE;
-        while(high<n){
-            int Profit = prices[high] - prices[low];
-            maxProfit = Math.max(maxProfit,Profit);
-            if(prices[low]>prices[high]){
-                low = high;
-            }
-            high++;
+        int bestending = 0;
+        int ans = 0;
+
+        for(int i =1; i<n; i++){
+            int diff = prices[i]-prices[i-1];
+            int perviousbestending = bestending;
+            int v1 = perviousbestending + diff;
+            int v2 = diff;
+
+            bestending = Math.max(v1,v2);
+            ans = Math.max(ans,bestending);
+            
         }
-        if(maxProfit == Integer.MIN_VALUE){
-            return 0;
-        }
-        return maxProfit;
+        return ans;
     }
 }
