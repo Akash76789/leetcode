@@ -47,9 +47,11 @@ class Solution {
             // This gives the minimum product ending at index i.
             minending = Math.min(v1, Math.min(v2, v3));
 
+            int bestending = Math.max(maxending,minending);
+
             // Update the overall maximum product.
             // maxending is the best product ending at current index.
-            ans = Math.max(ans, maxending);
+            ans = Math.max(ans, bestending);
         }
 
         // Return the maximum product subarray.
