@@ -11,7 +11,7 @@ class Solution {
             if(num>=48 && num<=57){
                int  max = num;
                 if(max>firstmax){
-                    firstmax = num;
+                    firstmax = max;
                 }
             }
         }
